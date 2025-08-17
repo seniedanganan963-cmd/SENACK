@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fetch a Dad Joke</title>
+</head>
+<body>
+  <h1>Fetch a Dad Joke</h1>
+  <button id="loadJoke">Get Joke</button>
+  <p id="jokeResult"></p>
+
+  <script>
+    document.getElementById("loadJoke").addEventListener("click", async () => {
+      try {
+        const res = await fetch("https://icanhazdadjoke.com/", {
+          headers: { Accept: "application/json" }
+        });
+        if (!res.ok) throw new Error("Network response not ok");
+        const data = await res.json();
+        document.getElementById("jokeResult").innerText = data.joke || "No joke found.";
+      } catch (err) {
+        document.getElementById("jokeResult").innerText = "Failed to fetch joke.";
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>
